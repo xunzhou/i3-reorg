@@ -1,0 +1,60 @@
+# i3-reorganize configuration
+# Copy to ~/.config/i3/reorganize.toml and adjust to your setup.
+#
+# Find a window's WM_CLASS:  xprop | grep WM_CLASS   (then click the window)
+# Find a window's title:     xprop | grep WM_NAME
+# List connected outputs:    xrandr | grep ' connected'
+
+[settings]
+move_floating     = true       # include non-scratchpad floating windows
+verbosity         = "normal"   # "quiet" | "normal" | "verbose"
+dry_run           = false      # true = preview only (same as --dry-run)
+preserve_layout   = false      # true = save/restore split/tab/stack layout with marked slots
+tabbed_workspaces = ["1", "2"] # set tabbed layout on these after reorganizing
+
+# Unmatched windows land here, one workspace per output.
+[settings.overflow_workspaces]
+"HDMI-A-0" = "0"
+
+
+# ---------------------------------------------------------------------------
+# Rules — first match wins, all fields in a rule must match (AND logic).
+#
+# Fields:
+#   class     exact WM_CLASS (second value from xprop WM_CLASS)
+#   instance  exact WM_CLASS instance (first value from xprop WM_CLASS)
+#   title     Python regex matched against window title (re.search)
+#   workspace target workspace name or number (required)
+# ---------------------------------------------------------------------------
+
+# Match by class + title (AND) — must come before the generic firefox rule below
+[[rules]]
+class = "firefox"
+title = "YouTube"
+workspace = "5"
+
+# Match by class only
+[[rules]]
+class = "firefox"
+workspace = "1"
+
+# Match by class + title (AND) — must come before the generic Alacritty rule below
+[[rules]]
+class = "Alacritty"
+title = "^✳"
+workspace = "6"
+
+# Match by class only (generic Alacritty — catches all other terminals)
+[[rules]]
+class = "Alacritty"
+workspace = "3"
+
+# Match by instance (first WM_CLASS value)
+[[rules]]
+instance = "slack"
+workspace = "10"
+
+# Match by title regex only
+[[rules]]
+title = "Mail - Chromium$"
+workspace = "2"
